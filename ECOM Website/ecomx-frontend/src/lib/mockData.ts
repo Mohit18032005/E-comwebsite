@@ -1,0 +1,181 @@
+export interface MockProduct {
+  id: string;
+  name: string;
+  price: number;
+  image: string;
+  category: string;
+  rating: number;
+  badge?: string;
+}
+
+export const mockProducts: MockProduct[] = [
+  {
+    id: "mock-1",
+    name: "Aethel Smart Watch Pro",
+    price: 24999,
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=600",
+    category: "Electronics",
+    rating: 4.8,
+    badge: "Best Seller",
+  },
+  {
+    id: "mock-2",
+    name: "Quantum Flex 7 Sneaker",
+    price: 14999,
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600",
+    category: "Fashion",
+    rating: 4.6,
+    badge: "New",
+  },
+  {
+    id: "mock-3",
+    name: "Hyper-Bass Headphones",
+    price: 8999,
+    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=600",
+    category: "Electronics",
+    rating: 4.7,
+  },
+  {
+    id: "mock-4",
+    name: "Nordic Minimalist Sofa",
+    price: 45000,
+    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=600",
+    category: "Home Decor",
+    rating: 4.9,
+  },
+  {
+    id: "mock-5",
+    name: "ProBook Slim Laptop",
+    price: 89999,
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=600",
+    category: "Electronics",
+    rating: 4.8,
+    badge: "Hot",
+  },
+  {
+    id: "mock-6",
+    name: "Lumina DSLR Camera",
+    price: 64999,
+    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=600",
+    category: "Electronics",
+    rating: 4.7,
+  },
+  {
+    id: "mock-7",
+    name: "Urban Leather Jacket",
+    price: 12999,
+    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=600",
+    category: "Fashion",
+    rating: 4.5,
+    badge: "Limited",
+  },
+  {
+    id: "mock-8",
+    name: "Explorer Backpack",
+    price: 4999,
+    image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=600",
+    category: "Accessories",
+    rating: 4.6,
+  },
+  {
+    id: "mock-9",
+    name: "AeroPro Drone 4K",
+    price: 45999,
+    image: "https://images.unsplash.com/photo-1527977966376-1c8408f9f108?auto=format&fit=crop&q=80&w=600",
+    category: "Electronics",
+    rating: 4.8,
+    badge: "Trending",
+  },
+  {
+    id: "mock-10",
+    name: "Vanguard Leather Boots",
+    price: 18999,
+    image: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&q=80&w=600",
+    category: "Fashion",
+    rating: 4.7,
+  },
+  {
+    id: "mock-11",
+    name: "Minimalist Desk Lamp",
+    price: 3499,
+    image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&q=80&w=600",
+    category: "Home Decor",
+    rating: 4.5,
+  },
+  {
+    id: "mock-12",
+    name: "Gold Plated Cufflinks",
+    price: 5999,
+    image: "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&q=80&w=600",
+    category: "Accessories",
+    rating: 4.9,
+    badge: "Premium",
+  },
+  {
+    id: "mock-13",
+    name: "Smart Thermostat Hub",
+    price: 12999,
+    image: "https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&q=80&w=600",
+    category: "Electronics",
+    rating: 4.6,
+  },
+  {
+    id: "mock-14",
+    name: "Casual Linen Shirt",
+    price: 2999,
+    image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&q=80&w=600",
+    category: "Fashion",
+    rating: 4.4,
+  },
+  {
+    id: "mock-15",
+    name: "Ceramic Flower Vase",
+    price: 1899,
+    image: "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&q=80&w=600",
+    category: "Home Decor",
+    rating: 4.3,
+  },
+  {
+    id: "mock-16",
+    name: "Titanium Key Organiser",
+    price: 2499,
+    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600",
+    category: "Accessories",
+    rating: 4.7,
+  },
+];
+
+export const mockCategories = [
+  {
+    name: "Electronics",
+    slug: "electronics",
+    icon: "⚡",
+    count: 120,
+    image: "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&q=80&w=600",
+    description: "Gadgets, wearables & smart devices",
+  },
+  {
+    name: "Fashion",
+    slug: "fashion",
+    icon: "👟",
+    count: 340,
+    image: "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&q=80&w=600",
+    description: "Sneakers, apparel & streetwear",
+  },
+  {
+    name: "Home Decor",
+    slug: "home-decor",
+    icon: "🏠",
+    count: 85,
+    image: "https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&q=80&w=600",
+    description: "Furniture, lighting & aesthetics",
+  },
+  {
+    name: "Accessories",
+    slug: "accessories",
+    icon: "💎",
+    count: 210,
+    image: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=600",
+    description: "Bags, watches & jewelry",
+  },
+];

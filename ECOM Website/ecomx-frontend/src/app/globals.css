@@ -1,0 +1,222 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-background: oklch(0.12 0.015 285);
+  --color-foreground: oklch(0.985 0 0);
+  --color-card: oklch(0.145 0.015 285);
+  --color-card-foreground: oklch(0.985 0 0);
+  --color-primary: oklch(0.541 0.281 293);
+  --color-primary-foreground: oklch(0.985 0 0);
+  --color-secondary: oklch(0.18 0.012 285);
+  --color-secondary-foreground: oklch(0.985 0 0);
+  --color-muted: oklch(0.215 0.012 285);
+  --color-muted-foreground: oklch(0.62 0.015 285);
+  --color-accent: oklch(0.215 0.012 285);
+  --color-accent-foreground: oklch(0.985 0 0);
+  --color-destructive: oklch(0.577 0.245 27.33);
+  --color-border: oklch(0.22 0.012 285);
+  --color-input: oklch(0.215 0.012 285);
+  --color-ring: oklch(0.541 0.281 293);
+  --radius: 0.75rem;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Base Styles */
+* {
+  border-color: var(--color-border);
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "rlig" 1, "calt" 1;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* ── Utility Classes ─────────────────────────────────── */
+
+.glass {
+  background-color: oklch(0.16 0.015 285 / 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid oklch(1 0 0 / 0.08);
+}
+
+.glass-strong {
+  background-color: oklch(0.18 0.015 285 / 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid oklch(1 0 0 / 0.12);
+}
+
+.text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(135deg, white 0%, oklch(0.85 0.05 285) 100%);
+}
+
+.primary-gradient {
+  background-image: linear-gradient(135deg, oklch(0.541 0.281 293) 0%, oklch(0.48 0.241 265) 100%);
+  transition: all 0.3s ease;
+}
+.primary-gradient:hover {
+  background-image: linear-gradient(135deg, oklch(0.591 0.281 293) 0%, oklch(0.541 0.241 265) 100%);
+  box-shadow: 0 0 40px oklch(0.541 0.281 293 / 0.4);
+}
+
+.premium-shadow {
+  box-shadow: 0 0 50px -12px oklch(0.541 0.281 293 / 0.35);
+}
+
+.glow-primary {
+  box-shadow: 0 0 80px oklch(0.541 0.281 293 / 0.2), 0 0 20px oklch(0.541 0.281 293 / 0.1);
+}
+
+/* ── Custom Scrollbar ────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background-color: var(--color-background); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, oklch(0.541 0.281 293), oklch(0.48 0.241 265));
+  border-radius: 9999px;
+}
+
+/* ── Keyframe Animations ─────────────────────────────── */
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+@keyframes float-reverse {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(14px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50%       { opacity: 0.8; transform: scale(1.08); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes rotate-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-4px); }
+}
+
+@keyframes particle-drift {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-120px) translateX(40px) scale(0); opacity: 0; }
+}
+
+/* ── Animation Classes ───────────────────────────────── */
+
+.animate-float          { animation: float 6s ease-in-out infinite; }
+.animate-float-reverse  { animation: float-reverse 7s ease-in-out infinite; }
+.animate-glow-pulse     { animation: glow-pulse 3s ease-in-out infinite; }
+.animate-rotate-slow    { animation: rotate-slow 20s linear infinite; }
+.animate-slide-up       { animation: slide-up 0.6s ease-out forwards; }
+.animate-fade-in        { animation: fade-in 0.8s ease-out forwards; }
+.animate-bounce-subtle  { animation: bounce-subtle 2s ease-in-out infinite; }
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    oklch(0.541 0.281 293) 0%,
+    white 40%,
+    oklch(0.541 0.281 293) 60%,
+    oklch(0.48 0.241 265) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+.gradient-animated {
+  background: linear-gradient(
+    -45deg,
+    oklch(0.541 0.281 293),
+    oklch(0.48 0.241 265),
+    oklch(0.45 0.18 240),
+    oklch(0.541 0.281 293)
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ── Card Hover Effects ──────────────────────────────── */
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px -10px oklch(0.541 0.281 293 / 0.25);
+}
+
+/* ── Noise Texture Overlay ───────────────────────────── */
+.noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+/* ── Section Divider ─────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    oklch(1 0 0 / 0.06) 30%,
+    oklch(0.541 0.281 293 / 0.3) 50%,
+    oklch(1 0 0 / 0.06) 70%,
+    transparent
+  );
+}
